@@ -1,0 +1,356 @@
+/* ArThirtyFour/NeedyWebUI, GPL-3.0, see ../LICENSE.
+   CSS selections, 2026-12-28. Upstream revision 776d9b7a6d0765cda43f0456c50a57c48ea94a4e.
+   base.css: palette, type, form controls, JINE. */
+@font-face {
+    font-family: "dinkie9px";
+    src: url('../fonts/DinkieBitmap-9px.woff2') format('woff2');
+}
+
+:root {
+
+    --window-width: 400px;
+    --window-padding: 12px;
+    --window-heading-height: 38px;
+    --bg-side-width: 210px;
+    --bg-safe-extra: 20px;
+
+    --heading-font-size: 18px;
+    --button-font-size: 15px;
+    --body-font-size: 12px;
+
+    --color-primary: #4D23CD;
+    --color-secondary: #90F3E1;
+    --color-accent: #EFCFEF;
+    --color-bg: #FDF8FD;
+
+    --color-stroke: #4D23CF;
+    --color-titlebar: #F0D1F1;
+    --color-shadow: #4d23cf6e;
+    --color-bottom-shape: #EAA0E8;
+    --color-label-blue: #6EB5DF;
+    --color-histogram-bg: #DBBEED;
+    --color-histogram-bar: #6EB4E1;
+    --color-critical: #E75353;
+    --color-retweet: #3F9B53;
+    --color-like: #B6B365;
+}
+            input[type="text"],
+            input[type="email"],
+            input[type="password"],
+            input[type="number"],
+            input[type="url"],
+            textarea {
+                background: #f0d1f1;
+                box-shadow: inset 2px 2px #815CDA, 2px 2px #FDFDFD;
+                color: #4d23cf;
+                font-size: 15px;
+                font-weight: normal;
+                text-shadow: #f0d1f1 0px 2px 5px;
+                border: 2px solid #f0d1f1;
+                border-radius: 2px;
+                padding: 8px 10px;
+                font-family: 'dinkie9px', sans-serif;
+                outline: none;
+                box-sizing: border-box;
+            }
+            input[type="text"]:focus,
+            input[type="email"]:focus,
+            input[type="password"]:focus,
+            input[type="number"]:focus,
+            input[type="url"]:focus,
+            textarea:focus {
+                border-color: #4D23CD;
+                background: #FDF8FD;
+            }
+            textarea {
+                resize: vertical;
+                min-height: 80px;
+            }
+            .jine-chat {
+                min-height: 370px;
+                padding: 12px 12px 14px;
+                background-color: #dd98e4;
+                background-image: url("../background/JINEBG.png");
+                background-position: top left;
+                background-repeat: repeat;
+                background-size: auto;
+                box-sizing: border-box;
+            }
+            .jine-msg {
+                display: flex;
+                align-items: flex-start;
+                gap: 9px;
+                margin-bottom: 14px;
+            }
+            .jine-avatar {
+                --nso-icon-size: 50px;
+                width: var(--nso-icon-size);
+                height: var(--nso-icon-size);
+                flex: 0 0 auto;
+            }
+            .jine-bubble {
+                position: relative;
+                max-width: 84%;
+                background: #CDECFD;
+                -webkit-mask-box-image: url("../background/jine-balloon.png") 7 fill;
+                mask-border: url("../background/jine-balloon.png") 7 fill / 7px / 0 stretch;
+                color: #1403A6;
+                font-size: 20px;
+                line-height: 1.36;
+                padding: 12px 16px;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+/* components.css: buttons, tabs, titlebar, press states */
+.nso-btn {
+  display: inline-block;
+  box-sizing: border-box;
+  font-family: 'dinkie9px', sans-serif;
+  font-size: 15px;
+  padding: 8px 10px;
+  background: #f0d1f1;
+  box-shadow: inset 2px 2px #815CDA, 2px 2px #FDFDFD;
+  color: #4d23cf;
+  border: 2px solid #f0d1f1;
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms, border-color 120ms, transform 80ms;
+}
+
+.nso-btn:hover {
+  background: #e4bee6;
+  border-color: #4D23CD;
+}
+
+.nso-btn:focus-visible {
+  outline: 2px solid #4D23CD;
+  outline-offset: 2px;
+}
+
+.nso-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: inset 2px 2px #9a6fe6, 1px 1px #ddd;
+}
+
+.nso-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(0.6);
+}
+
+.nso-btn--sm {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.nso-btn--lg {
+  font-size: 20px;
+  padding: 12px 18px;
+}
+
+.nso-btn--ghost {
+  background: #FDF8FD;
+  box-shadow: none;
+  border-color: #4D23CD;
+}
+
+.nso-btn--ghost:hover {
+  background: #f0d1f1;
+  box-shadow: inset 2px 2px #815CDA, 2px 2px #FDFDFD;
+}
+
+.nso-btn--primary {
+  background: #90F3E1;
+  box-shadow: inset 2px 2px #4D23CD, 2px 2px #FDFDFD;
+  border-color: #90F3E1;
+  color: #4D23CD;
+}
+
+.nso-btn--primary:hover {
+  background: #7de0ce;
+  border-color: #4D23CD;
+}
+.nso-tabs {
+  padding: 4px;
+  background: #90F4E4;
+  border: 2px solid #4D23CD;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  font-family: 'dinkie9px', sans-serif;
+  image-rendering: pixelated;
+}
+
+.nso-tabs__frame {
+  background: #FDF8FD;
+  border: 2px solid #4D23CD;
+  box-sizing: border-box;
+}
+
+.nso-tabs__nav {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 30px;
+  padding: 4px 4px 0;
+  background: #F0D1F1;
+  border-bottom: 2px solid #4D23CD;
+  box-sizing: border-box;
+}
+
+.nso-tabs__tab {
+  font-family: 'dinkie9px', sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 12px 5px;
+  margin: 0;
+  background: #F0D1F1;
+  border: 2px solid #4D23CD;
+  border-bottom: none;
+  color: #1403A6;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: -2px;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.nso-tabs__tab:hover {
+  background: #EAA0E8;
+}
+
+.nso-tabs__tab--active {
+  background: #FDF8FD;
+  z-index: 1;
+}
+
+.nso-tabs__tab--active:hover {
+  background: #FDF8FD;
+}
+
+.nso-tabs__panel {
+  display: none;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4D23CD;
+}
+
+.nso-tabs__panel--active {
+  display: block;
+}
+.heading.nso-titlebar,
+.nso-window .table-section .heading.nso-titlebar,
+.nso-window .profile .blurbs .heading.nso-titlebar,
+.jine-panel .table-section .heading.nso-titlebar {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  line-height: 26px;
+  padding: 0 4px 0 13px !important;
+  background: #F0D1F1 none !important;
+  border-bottom: 2px solid #4D23CD;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: 'dinkie9px', sans-serif;
+  color: #1403A6;
+}
+
+.nso-titlebar__icon {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin-right: 8px;
+  background: #4D23CD;
+}
+
+.nso-titlebar h4 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  font-weight: normal;
+  color: #1403A6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nso-titlebar__buttons {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 100%;
+  padding-right: 4px;
+}
+
+.nso-titlebar__buttons i {
+  width: 27px;
+  height: 27px;
+  display: block;
+  background: center / 20px 20px no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.nso-titlebar__buttons i:nth-child(1) { background-image: url("../ui/window-minimize.png"); }
+.nso-titlebar__buttons i:nth-child(2) { background-image: url("../ui/window-maximize.png"); }
+.nso-titlebar__buttons i:nth-child(3) { background-image: url("../ui/window-close.png"); }
+.nso-btn {
+  transition: background-color 120ms steps(3, end), transform 80ms steps(2, end);
+}
+
+.nso-btn:active {
+  transform: translate(1px, 1px);
+}
+
+.nso-tabs__tab {
+  transition: background-color 120ms steps(3, end);
+}
+/* article.css: headings and reading */
+.nso-article h1 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: #4D21CB;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid #4D23CD;
+  padding-bottom: 8px;
+}
+
+.nso-article h2 {
+  font-size: 20px;
+  margin: 32px 0 12px;
+  color: #4D21CB;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nso-article h2::before {
+  content: "■";
+  color: #90F3E1;
+  font-size: 16px;
+}
+
+.nso-article h3 {
+  font-size: 16px;
+  margin: 20px 0 8px;
+  color: #4D23CD;
+}
+
+.nso-article blockquote {
+  border-left: 4px solid #4D23CD;
+  margin: 16px 0;
+  padding: 10px 16px;
+  background: #f7e0fa;
+  box-shadow: inset 0 0 0 2px #90F3E1;
+  color: #4D21CB;
+  font-style: italic;
+}
+
+.nso-article a {
+  color: #4D23CD;
+  text-decoration: underline;
+}

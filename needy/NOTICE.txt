@@ -1,0 +1,9 @@
+NeedyWebUI by ArThirtyFour
+https://github.com/ArThirtyFour/NeedyWebUI
+Reference revision 776d9b7a6d0765cda43f0456c50a57c48ea94a4e
+
+GPL-3.0, see LICENSE in this directory. css/ui.css contains selected source
+rules from css/base.css, css/components.css and css/article.css, 2026-12-28.
+Site-specific styling is separate. Assets are the upstream bitmaps and
+DinkieBitmap 9px by Willie Liu, copyright 2018–2022. No ownership of the
+original game art or font is asserted.
