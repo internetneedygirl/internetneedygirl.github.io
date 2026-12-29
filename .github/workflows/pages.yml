@@ -32,9 +32,16 @@ jobs:
           cd "$site"
           if [[ -d articles ]]; then
             for article in articles/*; do
-              [[ "$article" =~ ^articles/post[0-9]{3,}$ ]]
-              [[ -f "$article/index.html" && ! -e "${article##*/}" ]]
-              mv "$article" .
+              [[ -d "$article" && ! -L "$article" ]]
+              case "${article##*/}" in
+                catalog)   route=post ;;
+                redirects) route=posts ;;
+                *)         route=${article##*/}
+                           [[ "$route" =~ ^post[0-9]{3,}$ ]] ;;
+              esac
+              [[ "$route" == posts || -f "$article/index.html" ]]
+              [[ ! -e "$route" && ! -L "$route" ]]
+              mv "$article" "$route"
             done
             rmdir articles
           fi
