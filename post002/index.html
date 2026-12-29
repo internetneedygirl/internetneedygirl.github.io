@@ -20,9 +20,9 @@
 <link rel="preload" href="/needy/fonts/DinkieBitmap-9px.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/needy/css/ui.css">
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('reader-theme') || 'light' } catch {}</script>
-<link rel="stylesheet" href="/site.min.6f635820942f0c13f80ac84976a1ed5b8cba0693250c7f7d26a2405cd9b90fc3.css">
+<link rel="stylesheet" href="/site.min.672de64a20d78d8744c8aab8fe88bd953e03903354545cc51f1034981399a21b.css">
 <script src="/reader.min.252e84cf8f81538c71887f1155a17f74bc59d58de6e3282f6d75daabe2c5c58e.js" defer></script>
-<script src="/community.min.d851e9d581f350f41f0b6f3e8bfc2429be55196fdb8daa08e8c9423fc413821f.js" defer></script>
+<script src="/community.min.60f281f3cc76ecd6d6505db2e5aea68d5ea564ca9ccbcde69fc045790d33feb0.js" defer></script>
 </head>
 <body data-site-path="/post002/" data-community="https://api.40477404.xyz/api">
 <a class="skip" href="#main">跳到正文</a>
@@ -142,13 +142,15 @@
       <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="identity">
         <input type="text" name="nick" required maxlength="32" autocomplete="nickname" aria-label="昵称（必填）" placeholder="昵称" disabled>
-        <input type="email" name="email" maxlength="254" aria-label="邮箱（选填）" placeholder="邮箱（选填）" disabled>
+        <input type="email" name="email" maxlength="254" aria-label="邮箱（选填，不公开）" title="邮箱不会公开" placeholder="邮箱（选填）" disabled>
       </div>
-      <textarea id="message" required name="message" rows="2" maxlength="1000" aria-label="留言内容" aria-describedby="board-note" placeholder="写下留言…"></textarea>
-      <div class="actions">
-        <p id="board-note" role="status">留言仅显示昵称和正文，邮箱选填。</p>
-        <button type="button" data-clear hidden>清空草稿</button>
+      <div class="message-entry">
+        <textarea id="message" required name="message" rows="2" maxlength="1000" aria-label="留言内容" aria-describedby="board-note" placeholder="写下留言…"></textarea>
         <button type="submit" class="primary nso-btn nso-btn--primary" disabled>发送</button>
+      </div>
+      <div class="actions">
+        <p id="board-note" role="status"></p>
+        <button type="button" data-clear hidden>清空草稿</button>
       </div>
     </form>
   </div>
@@ -167,9 +169,9 @@
     <form method="post" data-sending="正在寄确认信…" data-sent="信寄出去啦！打开信里的链接，再点“确认订阅”就好。" data-error="刚刚没连上……等一下再试试？">
       <input type="text" name="website" class="trap" tabindex="-1" aria-hidden="true" autocomplete="off">
       <input type="email" name="email" required maxlength="254" disabled autocomplete="email" aria-label="你的邮箱" aria-describedby="letter-note" placeholder="你的邮箱地址">
-      <button type="submit" class="primary nso-btn nso-btn--primary" disabled>订阅</button>
+      <button type="submit" class="primary nso-btn nso-btn--primary" aria-label="订阅文章和项目更新" disabled>订阅</button>
     </form>
-    <p id="letter-note" role="status">确认订阅后会收到新文章和项目更新，随时可以退订。</p>
+    <p id="letter-note" role="status"></p>
   </div>
  </div>
 </section>
